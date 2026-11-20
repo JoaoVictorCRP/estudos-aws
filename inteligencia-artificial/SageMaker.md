@@ -64,6 +64,17 @@
 
   - **Detectar e tratar outliers nos dados**, garantindo que valores extremos não distorçam o treinamento do modelo e que o modelo aprenda padrões representativos do dataset.
 
+
+## Model Pipeline
+- O SageMake possui uma funcionalidade bem interessante chamada **Model Pipeline**, que permite criar, gerenciar e automatizar fluxos de trabalho de Machine Learning de forma estruturada e eficiente.
+
+- Com ele, podemos definir as etapas necessárias para o treinamento, validação e implantação de modelos de Machine Learning, conectando diferentes componentes e serviços de forma automatizada.
+
+- Tem integração direta com o Model Registry, então o deploy é bem facilitado, permitindo que modelos aprovados no pipeline sejam automaticamente registrados e disponibilizados para produção.
+
+- Assim como o CodePipeline, ele também **suporta adicional estágios de aprovação manual**, permitindo que determinadas etapas do pipeline só sejam executadas após a revisão e aprovação de um responsável.
+
+
 ## Input de Arquivos Durante o Treinamento
 - Para o input de arquivos durante o fase de treinamento, o SageMaker permite que você forneça dados de diversas fontes, como Amazon S3, EFS, FSx e outros sistemas de armazenamento compatíveis.
 
