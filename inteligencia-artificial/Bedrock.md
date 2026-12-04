@@ -178,6 +178,11 @@
 
 - **Observação**: nenhum desses parâmetros afetará a latência da resposta.
 
+## A API `Converse`
+- O Bedrock possui uma API chamada `Converse`, que é extremamente flexível e permite que você possa interagir da mesma forma com diferentes LLMs.
+
+- Ela foi projetada especificamente para padronizar a criação de interações com LLMs, evitando que você tenha que reescrever código quando troca de modelo (por exemplo, sair do Claude para ir para o Amazon Nova).
+
 ## Bedrock Prompt Management
 - O Bedrock possui uma feature chamada "Prompt Management", que permite gerenciar e reutilizar prompts de forma eficiente.
 
