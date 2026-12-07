@@ -183,13 +183,23 @@
 
 - Ela foi projetada especificamente para padronizar a criação de interações com LLMs, evitando que você tenha que reescrever código quando troca de modelo (por exemplo, sair do Claude para ir para o Amazon Nova).
 
-## Bedrock Prompt Management
+## Prompt Management
 - O Bedrock possui uma feature chamada "Prompt Management", que permite gerenciar e reutilizar prompts de forma eficiente.
 
 - Através dele, você pode criar, armazenar e gerenciar prompts reutilizáveis, facilitando a manutenção e a consistência das interações com a LLM.
   - Além disso, todos os prompts são versionáveis e suas edições podem ser auditadas, garantindo rastreabilidade e controle sobre as alterações realizadas.
 
 - O uso dele é **extremamente recomendado em cenários de construção de aplicações baseadas em LLMs**, onde a consistência e a reutilização de prompts são cruciais para manter a qualidade das respostas geradas pelo modelo.
+
+## Prompt Routing
+- O Prompt Routing é uma feature bem interessante do Bedrock que te permite direcionar prompts para diferentes modelos de uma mesma família para balancear qualidade de resposta, desempenho e custos.
+
+- Ao invés de mandar todas as requisições para um modelo poderoso e caro, você pode utilizar o Prompt Routing para direcionar algumas requisições para modelos mais leves e econômicos, mantendo um bom equilíbrio entre custo e desempenho.
+
+- Basicamente, ele faz o teste de inferência nos modelos que você selecionou como alvo de roteamento e avalia a qualidade das respostas geradas e o custo associado a elas, tomando de maneira automática a decisão de qual modelo utilizar para cada requisição.
+  - Tudo é feito usando um mesmo endpoint, então você não precisa configurar diferentes endpoints para cada modelo, tudo funciona de maneira gerenciada pelo próprio Bedrock.
+
+- Com essa abordagem, você consegue uma economia de até 40% nos custos de inferência, dependendo do perfil de uso e da família de modelos utilizada.
 
 ## Knowledge Bases
 - As Knowledge Bases do Bedrock são repositórios de conhecimento que permitem armazenar, organizar e consultar informações de forma estruturada.
