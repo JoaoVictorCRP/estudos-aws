@@ -124,7 +124,9 @@ Este é o meu repositório de estudos da AWS. Aqui incluo anotações sobre serv
 - [Well-Architected Framework (Mapa mental)](certificacoes/cloud-practitioner/WellArchitected-Mindmap.png)
 
 #### AI Practitioner
-- [Foundation Models](certificacoes/ai-practitioner/foundation-models.md)
+- [Conceitos Fundamentais de IA](certificacoes/ai-practitioner/Conceps.md)
+- [Foundation Models](certificacoes/ai-practitioner/FoundationModels.md)
+- [RAG](certificacoes/ai-practitioner/RAG.md)
 
 #### Solutions Architect Associate
 - [Disaster Recovery](certificacoes/solutions-architect-associate/DisasterRecovery.md)
