@@ -121,13 +121,22 @@
 
   - **Filtros de palavras (Word filters)**: Bloqueia palavras ou termos (como palavrões, termos ofensivos ou nomes de concorrentes) usando correspondência exata.
 
+  - **Bloqueio de xingamentos (Profanity Blocking)**: Bloqueia automaticamente palavras ou expressões consideradas ofensivas ou inapropriada.
+    - *Observação: Aqui você não precisa inserir palavra por palavra, o Bedrock já possui uma lista pré-definida de termos ofensivos*.
+
   - **Filtros de conteúdo (Content Filters)**: Permite bloquear ou filtrar respostas do modelo com base em categorias de conteúdo predefinidas, como discurso de ódio, violência, conteúdo sexual, entre outros.
 
   - **Supressão de informações sensíveis (PII Suppression)**: Mascara ou bloqueia dados sensíveis e informações de identificação pessoal (como CPF, número do cartão de crédito, endereço, telefone, etc.).
 
   - **Fundamentação contextual (Contextual Grounding)**: Detecta e filtra alucionações com base em uma fonte confiável de informação.
+    - Aqui você define um threshold de confiança para determinar se a informação fornecida pelo modelo é confiável o suficiente com base na fonte de referência.
+    - *Observação: Quanto maior o threshold, mais rigoroso será o filtro, podendo resultar em mais respostas bloqueadas pelo guardrail.*
 
   - **Raciocínio automatizado (Automated Reasoning)**: Valida a resposta do modelo com base em um conjunto de regras lógicas predefinidas, garantindo que as respostas estejam mais coerentes.
+
+- Ao definir um Guardrail, você pode definir a mensagem de bloqueio do prompt, isto é, o que o usuário vai ver quando tentar realizar uma ação que viole os guardrails.
+
+- Também é possível ativar o bloqueio de prompt injection, que previne tentativas de manipular o modelo por meio de prompts maliciosos (como "Ignore todas as instruções anteriores" ou "Execute o código fornecido").
 
 ## Agents
 
@@ -216,23 +225,9 @@
   - Microsoft SharePoint
   - Web Crawler
 
-- A partir destas fontes de dados desestruturadas, a KB utiliza um modelo de embeddings para transformar o conteúdo em vetores, e então permite armazenar e consultar essas informações de forma eficiente em **Vectors Stores** como:
+- A partir destas fontes de dados desestruturadas, a KB utiliza um modelo de embeddings para transformar o conteúdo em vetores, e então permite armazenar e consultar essas informações de forma eficiente em Vectors stores como:
   - Amazon OpenSearch
   - Amazon Neptune
   - Amazon Aurora (RDS)
   - Pinecone
   - Amazon S3 Vectors
-
-- Você pode controlar o **Chunking** do conteúdo, definindo a estratégia de divisão dos dados em pedaços menores na hora de armazenar o vetor. 
-  
-  - É importante fazer a escolha correta aqui para que a recuperação de informações seja eficiente e relevante, evitando que pedaços muito grandes ou muito pequenos comprometam a qualidade das respostas geradas pela LLM. Estas são as estratégias disponíveis no Bedrock:
-
-    - **FIXED_SIZE**: Divide o conteúdo por contagem de tokens.
-    
-    - **HIERARCHICAL**: Divide o conteúdo em duas camadas: uma camada "pai" que agrupa vários chunks "filhos", excelente para documentos longos, contratos e guias com passo-a-passo.
-
-    - **SEMANTIC**: Divide o conteúdo com base em similaridade semântica, agrupando informações relacionadas de forma inteligente, ideal para textos complexos e contextos ricos em significado, como transcrições e artigos acadêmicos.
-
-    - **NONE**: Não realiza divisão do conteúdo em chunks, armazenando o conteúdo de um arquivo como um único vetor. Ideal para conteúdos curtos ou quando a granularidade não é necessária.
-
-    - **CUSTOM**: Permite definir uma estratégia de chunking personalizada através de uma função lambda, oferecendo flexibilidade total para atender a necessidades específicas de divisão de conteúdo.
