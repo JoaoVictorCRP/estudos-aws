@@ -160,9 +160,14 @@
 ### AgentCore 
 - Uma alternativa mais moderna para a configuração de agentes é o Bedrock AgentCore, que oferece uma plataforma de Runtime para agentes, permitindo maior flexibilidade, escalabilidade e integração com diversos sistemas de forma mais eficiente.
 
-- Através dele você pode fazer a hospedagem de um agente construído em qualquer framework (como LangChain, LlamaIndex, ou outros), permitindo maior flexibilidade na escolha das ferramentas e bibliotecas utilizadas para desenvolver o agente.
+- Através dele você pode fazer a hospedagem de um agente construído em qualquer framework (como LangChain, LlamaIndex, Strands e outros), permitindo maior flexibilidade na escolha das ferramentas e bibliotecas utilizadas para desenvolver o agente.
 
-- Ele possui features mais avançadas em comparação com os agentes clássicos, incluindo gerenciamento de estado, integração simplificada com APIs externas e servidores MCP, memória, e lógica de tomada de decisão mais sofisticada.
+- Ele possui features mais avançadas em comparação com os agentes clássicos, incluindo:
+  - Gerenciamento de memória
+  - Gerenciamento de tools utilizadas pelo agente
+  - Suporte a integração com APIs externas e servidores MCP
+  - Observabilidade integrada via CloudWatch
+  - Controle de permissões e acessos de usuários ao seu agente
 
 
 ## Otimização de Prompts
