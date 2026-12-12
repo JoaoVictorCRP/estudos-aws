@@ -225,9 +225,23 @@
   - Microsoft SharePoint
   - Web Crawler
 
-- A partir destas fontes de dados desestruturadas, a KB utiliza um modelo de embeddings para transformar o conteúdo em vetores, e então permite armazenar e consultar essas informações de forma eficiente em Vectors stores como:
+- A partir destas fontes de dados desestruturadas, a KB utiliza um modelo de embeddings para transformar o conteúdo em vetores, e então permite armazenar e consultar essas informações de forma eficiente em **Vectors Stores** como:
   - Amazon OpenSearch
   - Amazon Neptune
   - Amazon Aurora (RDS)
   - Pinecone
   - Amazon S3 Vectors
+
+- Você pode controlar o **Chunking** do conteúdo, definindo a estratégia de divisão dos dados em pedaços menores na hora de armazenar o vetor. 
+  
+  - É importante fazer a escolha correta aqui para que a recuperação de informações seja eficiente e relevante, evitando que pedaços muito grandes ou muito pequenos comprometam a qualidade das respostas geradas pela LLM. Estas são as estratégias disponíveis no Bedrock:
+
+    - **FIXED_SIZE**: Divide o conteúdo por contagem de tokens.
+    
+    - **HIERARCHICAL**: Divide o conteúdo em duas camadas: uma camada "pai" que agrupa vários chunks "filhos", excelente para documentos longos, contratos e guias com passo-a-passo.
+
+    - **SEMANTIC**: Divide o conteúdo com base em similaridade semântica, agrupando informações relacionadas de forma inteligente, ideal para textos complexos e contextos ricos em significado, como transcrições e artigos acadêmicos.
+
+    - **NONE**: Não realiza divisão do conteúdo em chunks, armazenando o conteúdo de um arquivo como um único vetor. Ideal para conteúdos curtos ou quando a granularidade não é necessária.
+
+    - **CUSTOM**: Permite definir uma estratégia de chunking personalizada através de uma função lambda, oferecendo flexibilidade total para atender a necessidades específicas de divisão de conteúdo.
