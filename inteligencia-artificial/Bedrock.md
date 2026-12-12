@@ -122,7 +122,7 @@
   - **Filtros de palavras (Word filters)**: Bloqueia palavras ou termos (como palavrões, termos ofensivos ou nomes de concorrentes) usando correspondência exata.
 
   - **Bloqueio de xingamentos (Profanity Blocking)**: Bloqueia automaticamente palavras ou expressões consideradas ofensivas ou inapropriada.
-    - *Observação: Aqui você não precisa inserir palavra por palavra, o Bedrock já possui uma lista pré-definida de termos ofensivos*.
+    - ***Observação**: Aqui você não precisa inserir palavra por palavra, o Bedrock já possui uma lista pré-definida de termos ofensivos*.
 
   - **Filtros de conteúdo (Content Filters)**: Permite bloquear ou filtrar respostas do modelo com base em categorias de conteúdo predefinidas, como discurso de ódio, violência, conteúdo sexual, entre outros.
 
@@ -130,7 +130,7 @@
 
   - **Fundamentação contextual (Contextual Grounding)**: Detecta e filtra alucionações com base em uma fonte confiável de informação.
     - Aqui você define um threshold de confiança para determinar se a informação fornecida pelo modelo é confiável o suficiente com base na fonte de referência.
-    - *Observação: Quanto maior o threshold, mais rigoroso será o filtro, podendo resultar em mais respostas bloqueadas pelo guardrail.*
+    - ***Observação**: Quanto maior o threshold, mais rigoroso será o filtro, podendo resultar em mais respostas bloqueadas pelo guardrail.*
 
   - **Raciocínio automatizado (Automated Reasoning)**: Valida a resposta do modelo com base em um conjunto de regras lógicas predefinidas, garantindo que as respostas estejam mais coerentes.
 
@@ -147,7 +147,7 @@
 ### Configurando Agent no Bedrock: Classic Bedrock Agents
 - Para configurar um agente no Bedrock, primeiro você fornece uma instrução para o modelo de fundação, explicando o que o agente deve fazer e quais ações ele pode executar. 
 
-  - Exemplo: "Você é um assistente de atendimento ao cliente, e pode acessar o banco de dados de clientes para fornecer informações sobre pedidos, status de entrega e histórico de compras."
+  - **Exemplo**: "Você é um assistente de atendimento ao cliente, e pode acessar o banco de dados de clientes para fornecer informações sobre pedidos, status de entrega e histórico de compras."
 
 - Com as instruções fornecidas, você então define os **Action Groups**, que incluem as ações que o agente pode usar para interagir com outros sistemas.
   - Exemplo:
@@ -185,7 +185,7 @@
     - Valores baixos limitarão a resposta a um número menor de tokens, resultando em respostas mais curtas e diretas, ou até mesmo respostas incompletas.
     - Valores altos permitirão que o modelo gere respostas mais longas e detalhadas, mas também podem resultar em respostas mais verbosas e com perda de foco.
 
-- **Observação**: nenhum desses parâmetros afetará a latência da resposta.
+- ***Observação**: nenhum desses parâmetros afetará a latência da resposta*.
 
 ## A API `Converse`
 - O Bedrock possui uma API chamada `Converse`, que é extremamente flexível e permite que você possa interagir da mesma forma com diferentes LLMs.
@@ -245,3 +245,5 @@
     - **NONE**: Não realiza divisão do conteúdo em chunks, armazenando o conteúdo de um arquivo como um único vetor. Ideal para conteúdos curtos ou quando a granularidade não é necessária.
 
     - **CUSTOM**: Permite definir uma estratégia de chunking personalizada através de uma função lambda, oferecendo flexibilidade total para atender a necessidades específicas de divisão de conteúdo.
+  
+      - ***Observação**: Não existe uma estratégia chamada "CUSTOM" na API do Bedrock, para aplicar o chunking customizado você deve usar o parâmetro `CustomTransformationConfiguration`, que permite definir a função lambda a ser executada após o chunking padrão, que deve ser `NONE` caso você queira aplicar apenas transformação personalizada.*
