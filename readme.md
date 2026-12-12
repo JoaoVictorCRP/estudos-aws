@@ -148,6 +148,9 @@ Este é o meu repositório de estudos da AWS. Aqui incluo anotações sobre serv
 #### DevOps Engineer Professional
 - [Deployment Strategies](certificacoes/devops-engineer-professional/DeploymentStrategies.md)
 
+### Generative AI Developer Professional
+- [Respostas Estruturadas](certificacoes/gen-ai-developer-professional/RespostasEstruturadas.md)
+
 #### Security Specialty
 - [Segurança de Redes](certificacoes/security-specialty/Redes.md)
 - [Segurança no Cloudformation](certificacoes/security-specialty/CloudformationSecurity.md)
