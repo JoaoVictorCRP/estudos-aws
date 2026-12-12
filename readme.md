@@ -150,6 +150,7 @@ Este é o meu repositório de estudos da AWS. Aqui incluo anotações sobre serv
 
 ### Generative AI Developer Professional
 - [Respostas Estruturadas](certificacoes/gen-ai-developer-professional/RespostasEstruturadas.md)
+- [Arquitetura Multi-Agêntica](certificacoes/gen-ai-developer-professional/MultiAgents.md)
 
 #### Security Specialty
 - [Segurança de Redes](certificacoes/security-specialty/Redes.md)
